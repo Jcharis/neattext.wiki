@@ -1,4 +1,4 @@
-## Usage 
+### Usage 
 Neattext is designed to be used either via an object oriented approach or a functional/method oriented approach.
 
 ### Usage via The OOP Way(Object Oriented Way)
