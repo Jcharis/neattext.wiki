@@ -1,0 +1,116 @@
+## Usage 
+Neattext is designed to be used either via an object oriented approach or a functional/method oriented approach.
+
+### Usage via The OOP Way(Object Oriented Way)
+Neattext comes with 3 main class or objects for cleaning text and doing your text preprocessing.These classes include:
+
+**TextCleaner**: For cleaning text by either removing or replacing the specific noise eg. emails,special characters,numbers,urls,emojis
+
+**TextExtractor**: For extracting certain terms from a text or document
+
+**TextMetrics**: For checking some basic word statics or metrics such as the count of vowels,consonants,stopwords,etc
+
+```Python
+>>> from neattext import TextCleaner,TextExtractor,TextMetrics
+>>> docx = TextCleaner()
+>>> docx.text = "your text goes here"
+>>> docx.clean_text()
+```
+
+
+
+### Usage via the MOP(Method/Function Oriented Way)
+If you are a fun of functions you can also use `neattext` in such a manner. In that case you will have to import as this
+
+```Python
+>>> from neattext.neattext import remove_emails,remove_emojis,clean_text
+```
+
+
+## General Usage (OOP way)
+#### Clean Text
++ Clean text by removing emails,numbers,stopwords,emojis,etc
+```python
+>>> from neattext import TextCleaner
+>>> docx = TextCleaner()
+>>> docx.text = "This is the mail example@gmail.com ,our WEBSITE is https://example.com 😊."
+>>> docx.clean_text()
+```
+
+#### Remove Emails,Numbers,Phone Numbers 
+```python
+>>> from neattext import TextCleaner
+>>> docx = TextCleaner()
+>>> docx.text = "This is the mail example@gmail.com ,our WEBSITE is https://example.com 😊."
+>>> docx.remove_emails()
+>>> 'This is the mail  ,our WEBSITE is https://example.com 😊.'
+>>>
+>>> docx.remove_stopwords()
+>>> 'This mail example@gmail.com ,our WEBSITE https://example.com 😊.'
+>>>
+>>> docx.remove_numbers()
+>>> docx.remove_phone_numbers()
+```
+
+
+#### Remove Special Characters
+```python
+>>> docx.remove_special_characters()
+```
+
+#### Remove Emojis
+```python
+>>> from neattext import TextCleaner
+>>> docx = TextCleaner()
+>>> docx.text = "This is the mail example@gmail.com ,our WEBSITE is https://example.com 😊."
+>>> docx.remove_emojis()
+>>> 'This is the mail example@gmail.com ,our WEBSITE is https://example.com .'
+```
+
+#### Replace Emails,Numbers,Phone Numbers
+```python
+>>> from neattext import TextCleaner
+>>> docx = TextCleaner()
+>>> docx.text = "This is the mail example@gmail.com ,our WEBSITE is https://example.com 😊."
+>>> docx.replace_emails()
+>>> docx.replace_numbers()
+>>> docx.replace_phone_numbers()
+```
+
+### Using TextExtractor
++ To Extract emails,phone numbers,numbers,urls,emojis from text
+```python
+>>> from neattext import TextExtractor
+>>> docx = TextExtractor()
+>>> docx.text = "This is the mail example@gmail.com ,our WEBSITE is https://example.com 😊."
+>>> docx.extract_emails()
+>>> ['example@gmail.com']
+>>>
+>>> docx.extract_emojis()
+>>> ['😊']
+```
+
+
+### Using TextMetrics
++ To Find the Words Stats such as counts of vowels,consonants,stopwords,word-stats
+```python
+>>> from neattext import TextMetrics
+>>> docx = TextMetrics()
+>>> docx.text = "This is the mail example@gmail.com ,our WEBSITE is https://example.com 😊."
+>>> docx.count_vowels()
+>>> docx.count_consonants()
+>>> docx.count_stopwords()
+>>> docx.word_stats()
+```
+
+### General Usage  (Functional Way)
++ The MOP(method/function oriented way) Way
+
+```python
+>>> from neattext.neattext import clean_text,extract_emails
+>>> t1 = "This is the mail example@gmail.com ,our WEBSITE is https://example.com ."
+>>> clean_text(t1,True)
+>>>'this is the mail <email> ,our website is <url> .'
+>>> extract_emails(t1)
+>>> ['example@gmail.com']
+```
