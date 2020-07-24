@@ -1,8 +1,14 @@
 This page gives an overview of all `neattext` objects,functions and methods.
 ### Main Class
++ [TextFrame](#textframe)
 + [TextCleaner](#textcleaner)
 + [TextExtractor](#textextractor)
 + [TextMetrics](#textmetrics)
+
+#### Sub-Packages
++ [neattext.functions](#nt.functions)
++ [neattext.explainer](#nt.explainer)
+
 
 ### General Functions
 #### For TextCleaner : remove
@@ -39,6 +45,32 @@ This page gives an overview of all `neattext` objects,functions and methods.
 + [count_stopwords](#count_stopwords)
 + [word_stats](#word_stats)
 
+#### For TextFrame : frame-like object text cleaning
++ [read_txt](#read_txt)
++ [describe](#describe)
++ [word_stats](#tf_word_stats)
++ [head](#head)
++ [tail](#tail)
++ [normalize](#normalize)
++ [word_tokens](#word_tokens)
++ [sent_tokens](#sent_tokens)
++ [bow](#bow)
++ [ngrams](#ngrams)
++ [nshortest](#nshortest)
++ [nlongest](#nlongest)
++ [shortest_token](#shortest_token)
++ [longest_token](#longest_token)
+
+**TextFrame**<a name="textframe"><a>
+
+The neattext TextFrame API is a frame-like class useful for cleaning text.It inherits all the methods of the TextCleaner hence it can be used for removing or replacing emails,numbers,phone numbers,special characters,emojis,etc 
+
+It can receive a text file and process it for a better output.
+```Python
+TextFrame(text=None)
+```
+
+
 **TextCleaner**<a name="textcleaner"><a>
 
 The neattext TextCleaner API is a class useful for cleaning text by either removing or replacing emails,numbers,phone numbers,special characters,emojis,etc 
@@ -61,6 +93,18 @@ The neattext TextMetrics API is a class useful for cleaning text by either remov
 ```Python
 TextMetrics(text=None)
 ```
+**NeatText.functions**<a name="nt.functions"><a>
+
+This sub-package contains individual functions that can be used without creating a class instance. It consist of all the remove_fxn,replace_fxn,etc functions.
+
+**NeatText.explainer**<a name="nt.explainer"><a>
+
+This sub-package offers functions for explaining emojis and unicode from emoji to plain english name and vice-versa
+
+
+
+
+
 
 ### TextCleaner remove methods
 
@@ -153,4 +197,57 @@ Works on text by using custom regex to extract emojis and unicode representing e
 ***extract_stopwords***<a name="extract_stopwords"></a>
 
 Works on text by using custom regex to extract english stopwords
+
+
+
+#### TextFrame Basics
+***read_txt***<a name="read_txt"></a>
+
+Reads a text file and Creates A TextFrame for cleaning text
+
+
+***describe***<a name="describe"></a>
+
+Gives a basic description of the text which includes length,tokens,vowel and consonant count,etc
+
+
+***head***<a name="head"></a>
+
+Returns the first N characters in a text
+
+
+***tail***<a name="tail"></a>
+
+Returns the last N characters in a text
+
+
+***normalize***<a name="normalize"></a>
+
+Normalizes a text using two levels(shallow and deep) that removes all necessary noise to generate a clean text 
+
+***word_stats***<a name="tf_word_stats"></a>
+
+Returns a word stats of the text supplied same as the TextMetrics().word_stats()
+
+
+#### For Basic NLP  Task
+
+***word_tokens***<a name="word_tokens"></a>
+
+Generate a word token of the text supplied using white-space or words
+
+
+***sent_tokens***<a name="sent_tokens"></a>
+
+Generate a sentence token of the text supplied 
+
+
+***ngrams***<a name="ngrams"></a>
+
+Generate an N-gram of the text supplied
+
+
+***bow***<a name="bow"></a>
+
+Generate a simple bag of words of text
 
