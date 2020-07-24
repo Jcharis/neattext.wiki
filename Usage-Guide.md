@@ -2,9 +2,11 @@
 Neattext is designed to be used either via an object oriented approach or a functional/method oriented approach.
 
 ### Usage via The OOP Way(Object Oriented Way)
-Neattext comes with 3 main class or objects for cleaning text and doing your text preprocessing.These classes include:
+Neattext comes with 4 main class or objects for cleaning text and doing your text preprocessing.These classes include:
 
 **TextCleaner**: For cleaning text by either removing or replacing the specific noise eg. emails,special characters,numbers,urls,emojis
+
+**TextFrame**: A Frame-like object that offers a simple API for text preprocessing which inherits all the features of TextCleaner and more
 
 **TextExtractor**: For extracting certain terms from a text or document
 
@@ -20,14 +22,51 @@ Neattext comes with 3 main class or objects for cleaning text and doing your tex
 
 
 ### Usage via the MOP(Method/Function Oriented Way)
-If you are a fun of functions you can also use `neattext` in such a manner. In that case you will have to import as this
+If you are a fun of functions you can also use `neattext` in such a manner using the `functions` sub-package. In that case you will have to import as this
 
 ```Python
->>> from neattext.neattext import remove_emails,remove_emojis,clean_text
+>>> from neattext.functions import remove_emails,remove_emojis,clean_text
 ```
 
 
 ## General Usage (OOP way)
+
+#### Text Preprocessing
++ Preprocess texts and clean text
+```python
+>>> import neattext as nt
+>>> mytext = "This is the mail example@gmail.com ,our WEBSITE is https://example.com 😊."
+>>> docx = nt.TextFrame(mytext)
+>>> docx.describe()
+Key      Value          
+Length  : 73             
+vowels  : 21             
+consonants: 34             
+stopwords: 4              
+punctuations: 8              
+special_char: 8              
+tokens(whitespace): 10             
+tokens(words): 14 
+>>>
+>>> docx.head(16)
+'This is the mail'
+>>> docx.tail(16)
+'//example.com 😊.'
+>>> 
+>>> docx.normalize()
+'this is the mail example@gmail.com ,our website is https://example.com 😊.'
+>>> docx.normalize(level='deep')
+'this is the mail examplegmailcom our website is httpsexamplecom '
+>>> docx.remove_emojis()
+
+```
+
+#### Simple NLP Task
+You can also do some basic Natural Language Preprocessing task such as tokenization,ngrams,text generation,etc
+```python
+>>> docx.word_tokens()
+
+```
 #### Clean Text
 + Clean text by removing emails,numbers,stopwords,emojis,etc
 ```python
@@ -107,7 +146,7 @@ If you are a fun of functions you can also use `neattext` in such a manner. In t
 + The MOP(method/function oriented way) Way
 
 ```python
->>> from neattext.neattext import clean_text,extract_emails
+>>> from neattext.functions import clean_text,extract_emails
 >>> t1 = "This is the mail example@gmail.com ,our WEBSITE is https://example.com ."
 >>> clean_text(t1,True)
 >>>'this is the mail <email> ,our website is <url> .'
